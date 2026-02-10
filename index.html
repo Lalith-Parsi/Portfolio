@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lalith | Chaotic Good Portfolio 😄</title>
+
+  <style>
+    :root{
+      --bg:#fff7ee;
+      --ink:#121212;
+      --muted:#4a4a4a;
+      --paper:#ffffff;
+      --card:#fff;
+      --stroke:#121212;
+      --dash:#1b1b1b;
+      --accent:#ff3d71;
+      --accent2:#6c5ce7;
+      --accent3:#00c2ff;
+      --accent4:#ffd000;
+      --shadow: 6px 6px 0 rgba(0,0,0,.85);
+      --softshadow: 10px 14px 0 rgba(0,0,0,.15);
+      --overlay: rgba(0,0,0,.65);
+      --glass: rgba(255,255,255,.65);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    body.dark{
+      --bg:#0c0f17;
+      --ink:#f3f5ff;
+      --muted:#c7c9d6;
+      --paper:#11162a;
+      --card:#0f1426;
+      --stroke:#f3f5ff;
+      --dash:#d2d6ff;
+      --accent:#ff77a8;
+      --accent2:#a78bfa;
+      --accent3:#60a5fa;
+      --accent4:#fbbf24;
+      --shadow: 6px 6px 0 rgba(255,255,255,.85);
+      --softshadow: 10px 14px 0 rgba(255,255,255,.12);
+      --overlay: rgba(0,0,0,.78);
+      --glass: rgba(17,22,42,.72);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(800px 400px at 10% 10%, color-mix(in srgb, var(--accent3) 22%, transparent), transparent 65%),
+        radial-gradient(700px 350px at 90% 20%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%),
+        radial-gradient(700px 350px at 40% 90%, color-mix(in srgb, var(--accent2) 18%, transparent), transparent 60%),
+        var(--bg);
+      color:var(--ink);
+      transition: background .25s ease, color .25s ease;
+      overflow-x:hidden;
+    }
+
+    .doodle{
+      position:fixed;
+      inset:auto;
+      pointer-events:none;
+      opacity:.25;
+      z-index:0;
+      transform: rotate(-6deg);
+    }
+    .d1{ top: 10px; left:-20px; width:220px; }
+    .d2{ bottom:-40px; right:-30px; width:260px; transform: rotate(10deg); opacity:.18; }
+    .d3{ top: 120px; right: 18px; width:140px; transform: rotate(16deg); opacity:.16; }
+
+    .blurred{
+      filter: blur(10px) saturate(1.1);
+      pointer-events:none;
+      user-select:none;
+    }
+
+    .wrap{ position:relative; z-index:1; }
+    .container{
+      width:min(980px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 70px;
+    }
+
+    .hero{
+      position:relative;
+      border:3px solid var(--stroke);
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg,
+          color-mix(in srgb, var(--accent4) 28%, transparent),
+          color-mix(in srgb, var(--accent3) 22%, transparent),
+          color-mix(in srgb, var(--accent2) 20%, transparent),
+          color-mix(in srgb, var(--accent) 18%, transparent)
+        ),
+        var(--paper);
+      box-shadow: var(--softshadow);
+      overflow:hidden;
+      padding: 18px;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          color-mix(in srgb, var(--stroke) 10%, transparent) 0 8px,
+          transparent 8px 16px
+        );
+      opacity:.18;
+      pointer-events:none;
+    }
+
+    .hero-top{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:1;
+    }
+
+    .pfp{
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      border: 3px solid var(--stroke);
+      object-fit: cover;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 85%, transparent);
+      transform: rotate(-2deg);
+    }
+
+    .name{ font-size: 30px; margin: 0; line-height:1.1; }
+    .tagline{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .stickers{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      align-items:center;
+    }
+    .sticker{
+      border:2px solid var(--stroke);
+      background: var(--card);
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 80%, transparent);
+      font-weight:800;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease;
+      text-decoration:none;
+      color: var(--ink);
+    }
+    .sticker:hover{ transform: translateY(-2px) rotate(-1deg); }
+    .sticker small{
+      font-weight:700;
+      opacity:.8;
+      font-family: var(--mono);
+      font-size:12px;
+    }
+
+    .hero-bottom{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .speech{
+      border:2px dashed var(--dash);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--glass) 92%, transparent);
+      padding: 12px 12px;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 70%, transparent);
+    }
+    .speech strong{ color: var(--accent2); }
+    .speech .tiny{
+      margin-top:6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+
+    .barline{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .bar{
+      width: 230px;
+      height: 12px;
+      border:2px solid var(--stroke);
+      border-radius: 999px;
+      overflow:hidden;
+      background: var(--paper);
+      box-shadow: 3px 3px 0 color-mix(in srgb, var(--stroke) 70%, transparent);
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width: 14%;
+      background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent2));
+      border-right:2px solid var(--stroke);
+      animation: wobble 2.2s ease-in-out infinite;
+    }
+    @keyframes wobble{
+      0%,100%{ width: 12%; }
+      50%{ width: 18%; }
+    }
+
+    .section{
+      margin-top: 18px;
+      border: 3px solid var(--stroke);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--softshadow);
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .section h2{
+      margin: 0 0 10px;
+      font-size: 20px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .section p{ margin: 8px 0; line-height: 1.55; }
+
+    .muted{
+      color: var(--muted);
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px){
+      .grid.two{ grid-template-columns: 1.1fr .9fr; }
+      .grid.three{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .card{
+      border:2px dashed var(--dash);
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--card);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 65%, transparent);
+    }
+    .card h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .pilltag{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--stroke);
+      background: color-mix(in srgb, var(--accent4) 18%, var(--paper));
+      font-weight:800;
+      font-size: 12px;
+      margin: 6px 6px 0 0;
+    }
+
+    .project{
+      position:relative;
+      border:3px solid var(--stroke);
+      border-radius: 18px;
+      background:
+        radial-gradient(400px 140px at 80% 0%, color-mix(in srgb, var(--accent3) 25%, transparent), transparent 65%),
+        radial-gradient(340px 140px at 10% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+        var(--card);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      transform: rotate(-.2deg);
+    }
+    .project:after{
+      content:"";
+      position:absolute;
+      top:10px; right:10px;
+      width: 14px; height: 14px;
+      background: var(--accent4);
+      border:2px solid var(--stroke);
+      transform: rotate(12deg);
+      box-shadow: 2px 2px 0 color-mix(in srgb, var(--stroke) 70%, transparent);
+    }
+    .project h3{ margin:0 0 6px; font-size: 16px; }
+    .project ul{
+      margin: 8px 0 0;
+      padding-left: 18px;
+      line-height: 1.5;
+    }
+    .project li{ margin: 6px 0; }
+    .project .meta{
+      margin-top:10px;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .project .links{
+      margin-top:10px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .project .links a{
+      color: var(--accent3);
+      font-weight: 900;
+      text-decoration:none;
+      border-bottom: 2px dotted var(--accent3);
+      margin-right: 10px;
+    }
+
+    .paper-wrap{
+      border:2px dashed var(--dash);
+      border-radius: 16px;
+      overflow:hidden;
+      background: var(--card);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 65%, transparent);
+    }
+    .paper-topbar{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      padding: 10px 12px;
+      border-bottom: 2px solid color-mix(in srgb, var(--stroke) 25%, transparent);
+      background: color-mix(in srgb, var(--glass) 88%, transparent);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .paper-topbar a{
+      color: var(--accent3);
+      font-weight: 900;
+      text-decoration:none;
+      border-bottom:2px dotted var(--accent3);
+    }
+    iframe{
+      width:100%;
+      height: 520px;
+      border:0;
+      background:#fff;
+    }
+    body.dark iframe{ background:#0b0d11; }
+
+    footer{
+      margin-top: 18px;
+      border:3px solid var(--stroke);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--softshadow);
+      padding: 14px;
+      text-align:center;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .popup-overlay{
+      position:fixed;
+      inset:0;
+      background: var(--overlay);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      padding: 18px;
+    }
+    .popup{
+      width:min(520px, 96vw);
+      border:3px solid var(--stroke);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .popup:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(260px 80px at 20% 0%, color-mix(in srgb, var(--accent4) 35%, transparent), transparent 60%),
+        radial-gradient(240px 80px at 80% 100%, color-mix(in srgb, var(--accent2) 30%, transparent), transparent 60%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .popup .inner{ position:relative; z-index:1; text-align:center; }
+    .popup h3{ margin: 0 0 8px; font-size: 18px; }
+    .popup p{ margin: 6px 0; line-height:1.5; }
+    .popup .btn{
+      margin-top: 10px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      padding: 11px 14px;
+      border:3px solid var(--stroke);
+      border-radius: 999px;
+      background: var(--accent4);
+      color: var(--ink);
+      font-weight: 900;
+      cursor:pointer;
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 75%, transparent);
+      user-select:none;
+      transition: transform .12s ease;
+    }
+    .popup .btn:hover{ transform: translateY(-2px) rotate(-.5deg); }
+    .hidden{ display:none; }
+
+    .confetti{
+      position:fixed;
+      top:-10px;
+      width:10px;
+      height:14px;
+      border:2px solid var(--stroke);
+      z-index:99999;
+      animation: fall 900ms linear forwards;
+      opacity:.95;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(300deg); opacity:.9; }
+    }
+
+    .egg{
+      cursor:pointer;
+      user-select:none;
+      display:inline-block;
+      padding:2px 6px;
+      border-radius:999px;
+      border:2px dotted color-mix(in srgb, var(--accent) 60%, transparent);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px){
+      .about-grid{
+        grid-template-columns: 1.2fr .8fr;
+        align-items:start;
+      }
+    }
+    .recipe{
+      border:2px dashed var(--dash);
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--card);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--stroke) 65%, transparent);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .recipe b{ color: var(--ink); }
+    .badge{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--stroke);
+      background: color-mix(in srgb, var(--accent3) 18%, var(--paper));
+      font-weight: 900;
+      font-size: 12px;
+      margin: 6px 6px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND DOODLES -->
+  <svg class="doodle d1" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15 70c30-60 70 60 110 0s70 30 60 60-70 40-110 10S-5 120 15 70Z" stroke="currentColor" stroke-width="6" opacity=".6"/>
+    <path d="M30 30l15 15M60 20l10 20M90 28l-8 22" stroke="currentColor" stroke-width="6" opacity=".5"/>
+  </svg>
+
+  <svg class="doodle d2" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 120c40-90 80 90 120 0s80 40 70 70-90 50-130 20S0 160 20 120Z" stroke="currentColor" stroke-width="6" opacity=".6"/>
+    <circle cx="170" cy="40" r="18" stroke="currentColor" stroke-width="6" opacity=".5"/>
+    <path d="M150 40h40" stroke="currentColor" stroke-width="6" opacity=".5"/>
+  </svg>
+
+  <svg class="doodle d3" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25 55c25-30 40 20 60 0s35 15 25 35-35 25-60 10-35-20-25-45Z" stroke="currentColor" stroke-width="6" opacity=".6"/>
+    <path d="M30 120h90" stroke="currentColor" stroke-width="6" opacity=".45"/>
+  </svg>
+
+  <!-- POPUPS -->
+  <div id="popup1" class="popup-overlay">
+    <div class="popup">
+      <div class="inner">
+        <h3>👋 Hi. I’m Lalith.</h3>
+        <p>
+          I build <b>AI 🤖</b>, <b>ML 🧠</b>, and <b>automation ⚙️</b>.<br/>
+          This website is intentionally “chaotic-good” — like my debugging sessions.
+        </p>
+        <div class="btn" onclick="nextPopup(1)">Continue 👉</div>
+        <p class="muted" style="margin-top:10px;">PS: Yes, the UI is weird on purpose 😄</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup2" class="popup-overlay hidden">
+    <div class="popup">
+      <div class="inner">
+        <h3>⚡ Powered by GPT (kinda)</h3>
+        <p>
+          Some text is GPT-assisted ✍️<br/>
+          <b>Projects are NOT.</b> Those are my brain + sweat + bugs 🐛
+        </p>
+        <div class="btn" onclick="nextPopup(2)">Continue 👉</div>
+        <p class="muted" style="margin-top:10px;">If anything sounds too smart, blame GPT. If it breaks, blame me.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="popup3" class="popup-overlay hidden">
+    <div class="popup">
+      <div class="inner">
+        <h3>🚧 Deployment confession</h3>
+        <p>
+          Deployed on <b>GitHub Pages</b> because deployment is still loading…<br/>
+          Soon this excuse expires ⏳
+        </p>
+        <div class="btn" onclick="nextPopup(3)">Enter my weird little site 🚀</div>
+        <p class="muted" style="margin-top:10px;">Background blur = yes. Real blur in life = also yes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent" class="wrap blurred">
+    <div class="container">
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-top">
+          <img class="pfp" src="profile.jpg" alt="Profile picture" />
+
+          <div style="flex:1; min-width: 260px;">
+            <h1 class="name">Lalith 😄</h1>
+            <div class="tagline" id="jokeLine">🎲 Loading today’s joke…</div>
+
+            <div class="stickers">
+              <a class="sticker" href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">🧑‍💻 GitHub <small>code cave</small></a>
+              <a class="sticker" href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank">💼 LinkedIn <small>adult mode</small></a>
+              <div class="sticker" id="darkToggle" title="Toggle dark mode">🌙 Midnight Debug Mode <small>click me</small></div>
+              <div class="sticker" id="randomizeJoke" title="New joke">🎲 New Joke <small>refresh-ish</small></div>
+            </div>
+
+            <div class="barline">
+              <span>Frontend skills:</span>
+              <span class="bar"><i></i></span>
+              <span>(stuck at “center a div”) 🥲</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="speech">
+            <div>
+              <b>Welcome to my portfolio.</b> It’s a little messy, a little loud, and very honest.
+              I spend my time on <strong>systems</strong>, not perfect pixels.
+              <span class="egg" id="egg">tap me</span>
+            </div>
+            <div class="tiny">Goal: you laugh once, then hire me for the projects 🧠</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT (updated to match your style + your work) -->
+      <div class="section">
+        <h2>🧠 About (how my brain works)</h2>
+
+        <div class="about-grid">
+          <div>
+            <p>
+              I build <b>agentic systems</b> and <b>ML pipelines</b> that convert messy real-world inputs
+              (videos 🎥, docs 📄, images 🖼️, “random business rules” 🫠) into <b>auditable outputs</b>.
+            </p>
+            <p>
+              I like work that is <b>traceable</b>, <b>grounded</b>, and <b>explainable</b> — because
+              “trust me bro” is not a compliance strategy 😄
+            </p>
+            <p>
+              My UI looks like this because I spend time on the part that matters:
+              <b>architecture, evaluation, observability, and shipping</b> 🚀
+            </p>
+
+            <div>
+              <span class="badge">🧭 LangGraph agents</span>
+              <span class="badge">📚 RAG pipelines</span>
+              <span class="badge">🧪 eval + monitoring</span>
+              <span class="badge">🔒 enterprise-ready</span>
+            </div>
+          </div>
+
+          <div class="recipe">
+            <b>🔧 Lalith’s Build Loop:</b><br/>
+            1) Ingest the chaos (video/doc/image) 😵‍💫<br/>
+            2) Retrieve the truth (rules/KB) 📚<br/>
+            3) Ground the model (no vibes) 🧷<br/>
+            4) Trace everything (auditors love me) 🧾<br/>
+            5) Ship it (and sleep) 😴🚀<br/><br/>
+            <b>Side effects:</b><br/>
+            - fewer manual reviews ✅<br/>
+            - more deterministic outputs 🎯
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:12px;">
+          If you want fancy animations, I’ll hire a designer. If you want real AI systems, you’re already here 🤝
+        </p>
+      </div>
+
+      <!-- EXPERIENCE + CERTS -->
+      <div class="grid two">
+        <div class="section">
+          <h2>💼 Experience</h2>
+          <div class="card">
+            <h3>🧠 AI / Data Analyst — Law Firm</h3>
+            <p>
+              Building on-prem AI systems, internal automation, Teams-style help bots,
+              document intelligence, and compliance-friendly workflows.
+            </p>
+            <div>
+              <span class="pilltag">On-prem</span>
+              <span class="pilltag">LLMs</span>
+              <span class="pilltag">RAG</span>
+              <span class="pilltag">Automation</span>
+              <span class="pilltag">Compliance</span>
+            </div>
+            <p class="muted">No cloud ☁️. No drama. Just systems.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>📜 Certifications</h2>
+          <div class="card">
+            <h3>✅ Placeholder (you’ll replace)</h3>
+            <p>✔️ Machine Learning / AI</p>
+            <p>✔️ Data Science / NLP fundamentals</p>
+            <p class="muted">Add your real cert names later — I’ll format them cleanly.</p>
+          </div>
+
+          <div class="card">
+            <h3>🧩 Fun fact</h3>
+            <p class="muted">I collect certifications like Pokémon… but prefer building projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS (REPLACED with your real ones) -->
+      <div class="section">
+        <h2>🚀 Projects (actual serious stuff)</h2>
+
+        <div class="grid three">
+          <div class="project">
+            <h3>🎥 Automated Video Compliance QA System (LLM-Powered RAG)</h3>
+            <ul>
+              <li>Designed an automated video compliance QA pipeline using <b>LangGraph-orchestrated RAG</b>, converting unstructured video content into structured compliance outputs.</li>
+              <li>Integrated <b>Azure Video Indexer</b> (speech-to-text, OCR) + retrieval over regulatory rules using embeddings for grounded violation detection via <b>Azure OpenAI (GPT-4o)</b>.</li>
+              <li>Built observability with <b>LangSmith</b> + Azure telemetry, generating auditable <b>JSON compliance reports</b>.</li>
+            </ul>
+            <div class="meta">Stack: LangChain • LangSmith • LangGraph • OpenAI • Python • FAISS • Azure</div>
+            <div class="links">
+              <a href="https://drive.google.com/drive/folders/1oswydIQb6tDNFJwh9fzLETvM-xf_krTM?usp=share_link" target="_blank">Project link 🔗</a>
+            </div>
+          </div>
+
+          <div class="project">
+            <h3>🗞️ AI News Aggregator</h3>
+            <ul>
+              <li>Built a GenAI app integrating OpenAI APIs with real-world ingestion, automated scraping, processing pipelines, and structured storage using <b>PostgreSQL</b>.</li>
+              <li>Designed a <b>Docker</b> workflow for reproducible local dev + deployment parity.</li>
+              <li>Deployed to <b>Render</b> as a production-ready GenAI service with persistent DB + API-backed inference.</li>
+            </ul>
+            <div class="meta">Stack: LangChain • LangSmith • Docker • Python • Amazon SageMaker</div>
+            <div class="links">
+              <span class="muted">(Add your live link / repo here later ✅)</span>
+            </div>
+          </div>
+
+          <div class="project">
+            <h3>🧭 AI Planning-Based Agent System (Orchestrator–Worker)</h3>
+            <ul>
+              <li>Built a planning-driven agent system in <b>LangGraph</b> with task decomposition, conditional routing, and parallel execution (planner/router/worker/reducer).</li>
+              <li>Integrated <b>Tavily search</b> + multi-model reasoning (OpenAI/Gemini) to generate citation-grounded, image-aware blog content.</li>
+              <li>Delivered a production-style app with <b>Python + Streamlit</b>, showing deterministic, auditable workflows beyond prompt chaining.</li>
+            </ul>
+            <div class="meta">Stack: LangGraph • Tavily • OpenAI • Streamlit</div>
+            <div class="links">
+              <span class="muted">(Add demo link / repo here later ✅)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two" style="margin-top:14px;">
+          <div class="project">
+            <h3>🖼️ Image Classification System</h3>
+            <ul>
+              <li>Designed and trained CNN architectures including a lightweight <b>VGG-style</b> model and a <b>ResNet</b> to compare convergence and generalization.</li>
+              <li>Implemented end-to-end training pipelines: preprocessing, augmentation, optimization, evaluation.</li>
+              <li>Analyzed metrics to understand trade-offs between complexity, accuracy, and training efficiency for constrained environments.</li>
+            </ul>
+            <div class="meta">Stack: PyTorch • PySpark • Azure</div>
+            <div class="links">
+              <span class="muted">(Add repo link here later ✅)</span>
+            </div>
+          </div>
+
+          <div class="project">
+            <h3>🧬 Tubule Detection of Breast Cancer Cells (Segmentation)</h3>
+            <ul>
+              <li>Built a deep learning segmentation workflow using <b>Horovod + TensorFlow + Spark</b> with <b>R2U-Net</b> to detect tubule structures in carcinoma images.</li>
+              <li>Applied preprocessing + augmentation to improve generalization and reduce noise sensitivity.</li>
+              <li>Iteratively evaluated and refined configurations to improve detection accuracy.</li>
+            </ul>
+            <div class="meta">Stack: Horovod • TensorFlow • PySpark</div>
+            <div class="links">
+              <span class="muted">(Add paper/project link here later ✅)</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:12px;">
+          Yup, the UI is goofy. The projects are not. 😄
+        </p>
+      </div>
+
+      <!-- RESEARCH PAPER -->
+      <div class="section">
+        <h2>🧪📄 Research Paper</h2>
+        <p class="muted">
+          ✅ Upload your PDF to the repo root and name it <b>paper.pdf</b>.
+          (Same folder as <code>index.html</code>.)
+        </p>
+
+        <div class="paper-wrap">
+          <div class="paper-topbar">
+            <div>paper.pdf (embedded) • if it’s blank: file name/path is wrong 😅</div>
+            <div>
+              <a href="paper.pdf" target="_blank">Open 🔎</a>
+              &nbsp; • &nbsp;
+              <a href="paper.pdf" download>Download ⬇️</a>
+            </div>
+          </div>
+          <iframe src="paper.pdf" title="Research paper PDF"></iframe>
+        </div>
+
+        <p class="muted" style="margin-top:10px;">
+          Context: I worked on a paper in undergrad and later got removed from it.
+          Still—research taught me rigor, iteration, and how to handle Ls like a pro 😄
+        </p>
+      </div>
+
+      <!-- FOOTER -->
+      <footer>
+        Powered by ChatGPT 🤖 • Deployed on GitHub Pages 🚀 • Built by Lalith 😎
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    function nextPopup(step){
+      document.getElementById("popup"+step).classList.add("hidden");
+      if(step < 3){
+        document.getElementById("popup"+(step+1)).classList.remove("hidden");
+      } else {
+        document.getElementById("mainContent").classList.remove("blurred");
+      }
+    }
+
+    const jokes = [
+      "🎲 UI made with love… and mild confusion 🫠",
+      "🎲 I optimize pipelines, not pixels 😌",
+      "🎲 My CSS is like my sleep schedule: inconsistent 😴",
+      "🎲 Frontend skills: loading… (stuck at 12%) ⏳",
+      "🎲 If it looks weird, it’s a feature. Probably. 😄",
+      "🎲 I can debug an agent, but not a gradient 🎨",
+      "🎲 I tried centering a div. I aged 3 years. 🥲",
+      "🎲 If you want pretty UI, I know a designer. If you want systems, hello. 🤝",
+      "🎲 This portfolio is chaotic-good. Like my git history. 🧨"
+    ];
+
+    function setRandomJoke(){
+      const el = document.getElementById("jokeLine");
+      const pick = jokes[Math.floor(Math.random() * jokes.length)];
+      el.textContent = pick + "  (refresh = new vibe)";
+    }
+
+    function applyTheme(mode){
+      if(mode === "dark") document.body.classList.add("dark");
+      else document.body.classList.remove("dark");
+      localStorage.setItem("theme", mode);
+    }
+
+    function confettiBurst(){
+      const colors = ["var(--accent)","var(--accent2)","var(--accent3)","var(--accent4)"];
+      for(let i=0;i<18;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = (Math.random()*100) + "vw";
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDuration = (700 + Math.random()*500) + "ms";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 1400);
+      }
+    }
+
+    function toggleTheme(){
+      const isDark = document.body.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+      confettiBurst();
+    }
+
+    function egg(){
+      alert("🥚 Easter egg unlocked!\n\nIf you read this, you’re officially qualified to review my PRs 😄");
+    }
+
+    (function init(){
+      setRandomJoke();
+
+      const saved = localStorage.getItem("theme");
+      if(saved === "dark" || saved === "light") applyTheme(saved);
+
+      const darkBtn = document.getElementById("darkToggle");
+      if(darkBtn) darkBtn.addEventListener("click", toggleTheme);
+
+      const jokeBtn = document.getElementById("randomizeJoke");
+      if(jokeBtn) jokeBtn.addEventListener("click", setRandomJoke);
+
+      const eggBtn = document.getElementById("egg");
+      if(eggBtn) eggBtn.addEventListener("click", egg);
+    })();
+  </script>
+
+  <!--
+    ✅ TO USE THIS:
+    1) Put index.html in your repo root
+    2) Add profile.jpg (your photo) in the same folder
+    3) Add paper.pdf (your paper) in the same folder
+    4) Replace YOUR_GITHUB_USERNAME + YOUR_LINKEDIN_USERNAME in links
+    5) Enable GitHub Pages (Settings → Pages → main → root)
+  -->
+</body>
+</html>
