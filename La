@@ -19,3 +19,13 @@ AcctNum	CaseNumber	Def Last Name	PLAINTIFF	Date Issued	Status Date	Service Party
 170207	18NWLC18081	Ramirez	LVNV FUNDING LLC
 171551	18NWLC14380	Keohaname	CACH, LLC
 https://civil.sacsheriff.com/sheriff.filestatus
+Description 
+Status
+Date_issued
+Status_date
+Service_party
+Attempt
+Fee
+Attorney
+else
+No service details found
