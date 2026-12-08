@@ -96,3 +96,5 @@ WebAutomation.PressButton.PressButton BrowserInstance: Browser Control: appmask[
   },
   "ConnectionReferences": []
 }
+
+ignore label
